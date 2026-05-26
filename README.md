@@ -1,10 +1,12 @@
-# Lead Intake Triage Automation Demo
+# LeadFlow Triage
 
-A portfolio-ready workflow automation demo for a small AI execution studio.
+A portfolio-ready lead intake automation demo for a small AI execution studio.
 
 This project shows how a messy inbound lead list can be turned into a clean, human-reviewed sales/ops queue with validation, duplicate detection, intent classification, urgency scoring, owner routing, draft follow-up emails, QA evidence, and handoff documentation.
 
 It is designed for Upwork proposals, client discovery calls, and first-pilot conversations around production-grade workflow automation.
+
+**GitHub description:** No-token lead intake automation demo that validates, deduplicates, scores, routes, and drafts follow-ups for human-reviewed SMB workflows.
 
 ![Lead Intake Triage case study](portfolio/lead-intake-case-study/lead-intake-case-study-full.png)
 
