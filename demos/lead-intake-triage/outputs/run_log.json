@@ -1,0 +1,12 @@
+{
+  "run_at": "2026-05-26T04:16:06+00:00",
+  "input": "data\\sample_leads.csv",
+  "output_dir": "outputs",
+  "rows_processed": 10,
+  "generated_files": [
+    "triaged_leads.csv",
+    "daily_summary.md",
+    "test_log.md",
+    "run_log.json"
+  ]
+}

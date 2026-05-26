@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio Case Study - Lead Intake Triage</title>
+    <style>
+      :root {
+        --paper: #f5f1e8;
+        --ink: #171614;
+        --muted: #686158;
+        --line: #d5cbb8;
+        --panel: #fffaf0;
+        --green: #176b4d;
+        --blue: #245f89;
+        --red: #a33d2f;
+        --amber: #b7771f;
+        --steel: #30343b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(90deg, rgba(23, 22, 20, 0.04) 1px, transparent 1px),
+          linear-gradient(rgba(23, 22, 20, 0.035) 1px, transparent 1px),
+          var(--paper);
+        background-size: 28px 28px;
+        color: var(--ink);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .page {
+        width: min(1160px, calc(100vw - 32px));
+        min-height: 1480px;
+        margin: 24px auto;
+        background: var(--panel);
+        border: 1px solid var(--ink);
+        box-shadow: 10px 10px 0 var(--ink);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .page::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 18% 12%, rgba(183, 119, 31, 0.12), transparent 22%),
+          radial-gradient(circle at 82% 18%, rgba(36, 95, 137, 0.09), transparent 24%);
+        mix-blend-mode: multiply;
+      }
+
+      header {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 32px;
+        padding: 42px 48px 28px;
+        border-bottom: 3px double var(--ink);
+      }
+
+      .eyebrow {
+        font-family: "Courier New", monospace;
+        font-size: 13px;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 0 0 16px;
+      }
+
+      h1 {
+        font-size: 62px;
+        line-height: 0.92;
+        margin: 0;
+        max-width: 720px;
+        font-weight: 700;
+      }
+
+      .subhead {
+        margin: 22px 0 0;
+        font-size: 22px;
+        line-height: 1.38;
+        max-width: 680px;
+        color: #2c2a26;
+      }
+
+      .stamp {
+        align-self: start;
+        border: 2px solid var(--ink);
+        padding: 18px;
+        background: #efe4ce;
+        transform: rotate(1.25deg);
+      }
+
+      .stamp-title {
+        font-family: "Courier New", monospace;
+        font-size: 13px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .stamp strong {
+        display: block;
+        font-size: 42px;
+        margin-top: 8px;
+      }
+
+      .stamp p {
+        margin: 12px 0 0;
+        color: #3b362f;
+        line-height: 1.35;
+      }
+
+      main {
+        position: relative;
+        padding: 30px 48px 42px;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        border: 1px solid var(--ink);
+        background: #faf3e4;
+      }
+
+      .metric {
+        padding: 18px 16px;
+        border-right: 1px solid var(--line);
+        min-height: 114px;
+      }
+
+      .metric:last-child {
+        border-right: 0;
+      }
+
+      .metric .value {
+        display: block;
+        font-size: 42px;
+        line-height: 1;
+        font-weight: 700;
+      }
+
+      .metric .label {
+        display: block;
+        margin-top: 8px;
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .two-col {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 24px;
+      }
+
+      section {
+        margin-top: 26px;
+      }
+
+      h2 {
+        margin: 0 0 12px;
+        font-family: "Courier New", monospace;
+        font-size: 15px;
+        text-transform: uppercase;
+        color: var(--steel);
+      }
+
+      .box {
+        border: 1px solid var(--ink);
+        background: rgba(255, 255, 255, 0.48);
+        padding: 18px;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+
+      .step {
+        min-height: 112px;
+        padding: 14px;
+        border: 1px solid var(--ink);
+        background: #fffaf0;
+      }
+
+      .step .num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+        font-family: "Courier New", monospace;
+        font-size: 13px;
+        margin-bottom: 10px;
+      }
+
+      .step p {
+        margin: 0;
+        line-height: 1.28;
+        font-size: 15px;
+      }
+
+      .bar-row {
+        display: grid;
+        grid-template-columns: 120px 1fr 42px;
+        align-items: center;
+        gap: 12px;
+        margin: 11px 0;
+        font-family: "Courier New", monospace;
+        font-size: 13px;
+      }
+
+      .track {
+        height: 16px;
+        border: 1px solid var(--ink);
+        background: #efe6d6;
+        overflow: hidden;
+      }
+
+      .fill {
+        display: block;
+        height: 100%;
+        background: var(--green);
+      }
+
+      .fill.blue {
+        background: var(--blue);
+      }
+
+      .fill.amber {
+        background: var(--amber);
+      }
+
+      .fill.red {
+        background: var(--red);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--line);
+        padding: 10px 8px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .badge {
+        display: inline-block;
+        padding: 4px 8px;
+        border: 1px solid var(--ink);
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+        background: #efe4ce;
+        white-space: nowrap;
+      }
+
+      .badge.pass {
+        background: #d9eadf;
+        color: var(--green);
+      }
+
+      .deliverables {
+        columns: 2;
+        column-gap: 26px;
+        margin: 0;
+        padding-left: 20px;
+        line-height: 1.48;
+      }
+
+      .deliverables li {
+        break-inside: avoid;
+        margin-bottom: 8px;
+      }
+
+      .quote {
+        margin: 0;
+        font-size: 23px;
+        line-height: 1.35;
+      }
+
+      .small {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      footer {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        padding: 0 48px 42px;
+      }
+
+      .cta {
+        border: 2px solid var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+        padding: 20px;
+      }
+
+      .cta h2 {
+        color: var(--paper);
+      }
+
+      .cta p {
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.36;
+      }
+
+      .proof {
+        border: 1px solid var(--ink);
+        padding: 20px;
+        background: #efe4ce;
+      }
+
+      .proof p {
+        margin: 0;
+        line-height: 1.42;
+      }
+
+      @media (max-width: 900px) {
+        .page {
+          width: calc(100vw - 18px);
+          margin: 9px auto;
+          box-shadow: none;
+        }
+
+        header,
+        main,
+        footer {
+          padding-left: 22px;
+          padding-right: 22px;
+        }
+
+        header,
+        .two-col,
+        footer {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 44px;
+        }
+
+        .metrics {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .metric {
+          border-bottom: 1px solid var(--line);
+        }
+
+        .flow {
+          grid-template-columns: 1fr;
+        }
+
+        .deliverables {
+          columns: 1;
+        }
+      }
+
+      @media print {
+        body {
+          background: var(--paper);
+        }
+
+        .page {
+          margin: 0;
+          width: 100%;
+          box-shadow: none;
+          border: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <article class="page">
+      <header>
+        <div>
+          <p class="eyebrow">Portfolio proof / production workflow pilot</p>
+          <h1>Lead Intake Triage Automation</h1>
+          <p class="subhead">
+            A no-token local demo that turns raw inbound leads into a clean human-review queue with validation,
+            duplicate detection, intent classification, urgency scoring, owner routing, email drafts, and QA evidence.
+          </p>
+        </div>
+        <aside class="stamp" aria-label="Project summary">
+          <span class="stamp-title">Built for proposal proof</span>
+          <strong>5-10 day pilot</strong>
+          <p>Designed to translate directly into n8n, Make, Zapier, Google Apps Script, or a lightweight custom job.</p>
+        </aside>
+      </header>
+
+      <main>
+        <section class="metrics" aria-label="Demo run metrics">
+          <div class="metric">
+            <span class="value">10</span>
+            <span class="label">Mock leads processed</span>
+          </div>
+          <div class="metric">
+            <span class="value">2</span>
+            <span class="label">Hot leads surfaced</span>
+          </div>
+          <div class="metric">
+            <span class="value">5</span>
+            <span class="label">Warm leads queued</span>
+          </div>
+          <div class="metric">
+            <span class="value">3</span>
+            <span class="label">Exceptions caught</span>
+          </div>
+          <div class="metric">
+            <span class="value">0</span>
+            <span class="label">Automatic sends</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Workflow Delivered</h2>
+          <div class="flow" aria-label="Workflow steps">
+            <div class="step"><span class="num">1</span><p>Import lead CSV from form, CRM, spreadsheet, or export.</p></div>
+            <div class="step"><span class="num">2</span><p>Validate required fields and reject bad email formats.</p></div>
+            <div class="step"><span class="num">3</span><p>Detect duplicates by normalized contact identity.</p></div>
+            <div class="step"><span class="num">4</span><p>Classify intent, score urgency, and assign a human owner.</p></div>
+            <div class="step"><span class="num">5</span><p>Generate email drafts, summary, run log, and test evidence.</p></div>
+          </div>
+        </section>
+
+        <div class="two-col">
+          <section class="box">
+            <h2>Run Results</h2>
+            <div class="bar-row"><span>Hot</span><div class="track"><span class="fill" style="width: 20%"></span></div><strong>2</strong></div>
+            <div class="bar-row"><span>Warm</span><div class="track"><span class="fill blue" style="width: 50%"></span></div><strong>5</strong></div>
+            <div class="bar-row"><span>Duplicate</span><div class="track"><span class="fill amber" style="width: 10%"></span></div><strong>1</strong></div>
+            <div class="bar-row"><span>Needs review</span><div class="track"><span class="fill red" style="width: 20%"></span></div><strong>2</strong></div>
+            <p class="small">
+              Invalid and duplicate rows are routed away from automatic follow-up. Drafts are generated only for human review.
+            </p>
+          </section>
+
+          <section class="box">
+            <h2>QA Evidence</h2>
+            <table>
+              <thead>
+                <tr><th>Case</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Happy path routing</td><td><span class="badge pass">PASS</span></td></tr>
+                <tr><td>Missing required field</td><td><span class="badge pass">PASS</span></td></tr>
+                <tr><td>Invalid email</td><td><span class="badge pass">PASS</span></td></tr>
+                <tr><td>Duplicate detection</td><td><span class="badge pass">PASS</span></td></tr>
+                <tr><td>Human approval gate</td><td><span class="badge pass">PASS</span></td></tr>
+                <tr><td>No automatic send</td><td><span class="badge pass">PASS</span></td></tr>
+              </tbody>
+            </table>
+          </section>
+        </div>
+
+        <section class="box">
+          <h2>Representative Output</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Lead</th>
+                <th>Company</th>
+                <th>Intent</th>
+                <th>Score</th>
+                <th>Routing</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>L-1001</td>
+                <td>Northstar Retail</td>
+                <td><span class="badge">sales_demo</span></td>
+                <td>97</td>
+                <td>Human reviews draft and responds within 4 business hours.</td>
+              </tr>
+              <tr>
+                <td>L-1005</td>
+                <td>Patel Ops Group</td>
+                <td><span class="badge">duplicate</span></td>
+                <td>65</td>
+                <td>Merge with original lead and avoid duplicate follow-up.</td>
+              </tr>
+              <tr>
+                <td>L-1007</td>
+                <td>Rivera Legal</td>
+                <td><span class="badge">invalid_email</span></td>
+                <td>72</td>
+                <td>Manual review before routing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <div class="two-col">
+          <section class="box">
+            <h2>Deliverables Included</h2>
+            <ul class="deliverables">
+              <li>Runnable local workflow script</li>
+              <li>Mock source CSV</li>
+              <li>Triaged operational output</li>
+              <li>Daily summary report</li>
+              <li>QA test log</li>
+              <li>Run metadata</li>
+              <li>Operator runbook</li>
+              <li>3-minute handover script</li>
+            </ul>
+          </section>
+
+          <section class="box">
+            <h2>Production Translation</h2>
+            <p class="quote">
+              Replace CSV with a client-owned form or CRM trigger, then write approved outputs to HubSpot,
+              Airtable, Google Sheets, Slack, or email draft queues.
+            </p>
+            <p class="small">
+              Recommended rollout: draft-only mode, client review, notifications, then controlled CRM writeback after acceptance.
+            </p>
+          </section>
+        </div>
+      </main>
+
+      <footer>
+        <section class="cta">
+          <h2>Offer Fit</h2>
+          <p>
+            Best for SMBs that want one narrow workflow automated with visible logs, failure handling,
+            human approval points, and a clear runbook.
+          </p>
+        </section>
+        <section class="proof">
+          <h2>Security Boundary</h2>
+          <p>
+            No shared passwords, no raw tokens, no automatic customer-facing sends. Production setup should use
+            client-owned OAuth, limited access, or screen-share configuration.
+          </p>
+        </section>
+      </footer>
+    </article>
+  </body>
+</html>

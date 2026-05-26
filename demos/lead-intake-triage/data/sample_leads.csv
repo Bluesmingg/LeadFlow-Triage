@@ -1,0 +1,11 @@
+lead_id,received_at,name,email,company,source,message,budget,region
+L-1001,2026-05-23T08:15:00Z,Maya Chen,maya@example-retail.com,Northstar Retail,Website form,"We need a demo this week for automating inbound wholesale requests and Shopify order questions.",12000,US
+L-1002,2026-05-23T08:44:00Z,Jon Patel,jon@exampleops.com,Patel Ops Group,Referral,"Can you help connect Google Forms to HubSpot and make sure duplicate leads do not create duplicate deals?",4500,UK
+L-1003,2026-05-23T09:02:00Z,Ana Martins,ana@example-studio.com,Studio Alba,LinkedIn,"Looking for pricing on a small Zapier workflow for contact forms and email follow ups.",1800,EU
+L-1004,2026-05-23T09:36:00Z,Riley Brooks,riley@examplehelp.com,Brooks Services,Support inbox,"Our support mailbox is messy. Need ticket categories and draft replies, but nothing should be sent automatically.",3000,US
+L-1005,2026-05-23T10:03:00Z,Jon Patel,jon@exampleops.com,Patel Ops Group,Website form,"Following up on HubSpot automation. Same request as my earlier message.",4500,UK
+L-1006,2026-05-23T10:25:00Z,,no-name@example.com,Unknown,Website form,"Need automation help",900,US
+L-1007,2026-05-23T10:51:00Z,Sam Rivera,bad-email-value,Rivera Legal,Website form,"We need a workflow for client intake and document reminders. Deadline is Friday.",7000,US
+L-1008,2026-05-23T11:17:00Z,Kate Wilson,kate@examplebooks.com,Wilson Bookkeeping,Partner,"Interested in a partner workflow for invoice reminders and client onboarding.",8500,US
+L-1009,2026-05-23T11:49:00Z,Luca Rossi,luca@examplefood.com,Rossi Foods,Ads,"ASAP quote for automating catering inquiries into Google Sheets and Slack.",6200,EU
+L-1010,2026-05-23T12:20:00Z,Nina Park,nina@exampleclinic.com,Park Clinic,Website form,"Can you automate appointment request intake? We need manual approval before any patient message is sent.",9500,US
